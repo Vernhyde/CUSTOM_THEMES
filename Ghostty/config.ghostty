@@ -75,6 +75,10 @@ keybind = ctrl+shift+right=goto_split:right
 keybind = ctrl+shift+up=goto_split:up
 keybind = ctrl+shift+down=goto_split:down
 
+# --- Initial Window Size (Columns x Rows) ---
+window-width = 170
+window-height = 40
+
 # Tabs
 keybind = ctrl+shift+t=new_tab
 keybind = ctrl+shift+q=close_surface
