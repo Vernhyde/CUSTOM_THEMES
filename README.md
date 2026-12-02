@@ -16,7 +16,7 @@
 
 ![Vernhyde Amber Theme Preview](assets/preview.png)
 
-> **Interactive Swatch & Artist Reference:** Open the **[Live GitHub Pages Spec Sheet](https://vernhyde.github.io/Custom_Themes/)** to toggle between Split View, Dark Mode, and Light Mode, copy any of the 64 UI swatches, or jump straight to the **[Canonical Character Color Palette](https://vernhyde.github.io/Custom_Themes/#character-palette)** for artwork commissions.
+> **Interactive Swatch & Artist Reference:** Open the **[Live GitHub Pages Spec Sheet](https://vernhyde.github.io/CUSTOM_THEMES/)** to toggle between Split View, Dark Mode, and Light Mode, copy any of the 64 UI swatches, or jump straight to the **[Canonical Character Color Palette](https://vernhyde.github.io/CUSTOM_THEMES/#character-palette)** for artwork commissions.
 
 ---
 
