@@ -17,9 +17,9 @@
     <!-- Discord & GitHub OpenGraph Rich Embed Tags -->
     <meta name="theme-color" content="#e5a93d">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Vernhyde Amber — Dual-State Theme & Syntax Architecture">
+    <meta property="og:title" content="Vernhyde Amber — Dual-State Theme & Character Palette Reference">
     <meta property="og:description"
-        content="Eye-safe Dark Charcoal (#0d0f11) & Warm Parchment Light (#f4e6d2) master palette for Zed, Ghostty, Fish, KDE Plasma, Firefox, and Discord. Contact: @vernhyde">
+        content="Eye-safe Dark Charcoal (#0d0f11) & Warm Parchment Light (#f4e6d2) master palette plus locked Vernhyde character artist reference. Contact: @vernhyde">
     <meta property="og:image"
         content="https://raw.githubusercontent.com/Vernhyde/Custom_Themes/main/assets/preview.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -51,7 +51,7 @@
             --fg-hi: #ffe3bb;
             --accent-base: #e5a93d;
             --accent-hi: #ffa72e;
-            --ochre-base: #f09654;
+            --ochre-base: #e67e45;
             --ochre-hi: #ff8243;
             --red-base: #d9385a;
             --red-hi: #ff5277;
@@ -95,7 +95,7 @@
             --fg-base: #26181c;
             --fg-hi: #16191d;
             --accent-base: #b55400;
-            --accent-hi: #c45100;
+            --accent-hi: #d65a00;
             --ochre-base: #b04818;
             --ochre-hi: #c43e14;
             --red-base: #b81d3d;
@@ -113,7 +113,7 @@
 
             --navbar-bg: #dfd0ba;
             --nav-btns: #26181c;
-            --tab-glow: rgba(196, 81, 0, 0.25);
+            --tab-glow: rgba(214, 90, 0, 0.25);
             --badge-green-bg: rgba(60, 115, 34, 0.15);
 
             --logo-bg: #f4e6d2;
@@ -126,6 +126,10 @@
            ========================================================================== */
         * {
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -226,6 +230,7 @@
             font-weight: bold;
             cursor: pointer;
             border-radius: 4px;
+            text-decoration: none;
         }
 
         .btn.active,
@@ -243,7 +248,7 @@
             margin: 1.8rem 0 1rem 0;
             display: flex;
             justify-content: space-between;
-            align-items: baseline;
+            align-items: center;
             flex-wrap: wrap;
             gap: 0.5rem;
         }
@@ -252,6 +257,24 @@
             font-size: 0.75rem;
             color: var(--comment-base);
             font-weight: normal;
+        }
+
+        .section-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .lock-pill {
+            font-size: 0.68rem;
+            font-weight: bold;
+            padding: 2px 7px;
+            border-radius: 3px;
+            background-color: var(--bg1-hi);
+            border: 1px solid var(--accent-base);
+            color: var(--accent-base);
+            letter-spacing: 0.04em;
         }
 
         /* ==========================================================================
@@ -584,7 +607,118 @@
         }
 
         /* ==========================================================================
-           4. MASTER 16-ROW PALETTE TABLE
+           4. CANONICAL CHARACTER COLOR PALETTE (LOCKED ARTIST REFERENCE)
+           ========================================================================== */
+        .char-palette-wrap {
+            background-color: var(--bg0-hi);
+            border: 1px solid var(--border-base);
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .char-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .char-card {
+            background-color: var(--bg1-base);
+            border: 1px solid var(--border-base);
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            text-align: left;
+            padding: 0;
+            font-family: inherit;
+            color: var(--fg-base);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.1s, border-color 0.15s;
+        }
+
+        .char-card:hover {
+            border-color: var(--accent-base);
+            transform: translateY(-2px);
+        }
+
+        .char-swatch-banner {
+            height: 58px;
+            width: 100%;
+            border-bottom: 1px solid var(--border-base);
+        }
+
+        .char-card-body {
+            padding: 0.55rem 0.7rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .char-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.4rem;
+        }
+
+        .char-name {
+            font-weight: bold;
+            font-size: 0.82rem;
+            color: var(--fg-hi);
+        }
+
+        .char-hex {
+            font-size: 0.75rem;
+            color: var(--accent-base);
+            font-weight: bold;
+        }
+
+        .char-meta {
+            font-size: 0.7rem;
+            color: var(--comment-base);
+            line-height: 1.35;
+        }
+
+        .flesh-gradient-strip {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1rem;
+            align-items: center;
+            background-color: var(--bg1-base);
+            border: 1px solid var(--border-base);
+            border-radius: 6px;
+            padding: 0.65rem 0.85rem;
+            font-size: 0.76rem;
+        }
+
+        .flesh-gradient-bar {
+            height: 28px;
+            border-radius: 4px;
+            border: 1px solid var(--border-hi);
+            background: linear-gradient(90deg, #8f2041 0%, #4a061a 100%);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 0.75rem;
+            color: #ffe3bb;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-shadow: 0 1px 2px #0d0f11;
+        }
+
+        .flesh-gradient-bar span {
+            cursor: pointer;
+            padding: 1px 5px;
+            border-radius: 3px;
+            background: rgba(13, 15, 17, 0.35);
+        }
+
+        /* ==========================================================================
+           5. MASTER 16-ROW UI PALETTE TABLE
            ========================================================================== */
         .palette-table-wrap {
             overflow-x: auto;
@@ -686,6 +820,12 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        @media (max-width: 700px) {
+            .flesh-gradient-strip {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
@@ -713,7 +853,7 @@
             </svg>
             <div>
                 <h1>Vernhyde Amber — Master Theme & Palette Architecture</h1>
-                <p class="subtitle">Master Source of Truth — BG0 Base (#0d0f11 / #f4e6d2) is the sole canvas; BG1/BG2 are UI & selection surfaces; Vivid = richer saturated accent tier</p>
+                <p class="subtitle">Master Source of Truth — Locked Character Artist Reference + Dual-State UI Palette (BG0 Base is sole canvas; Vivid = richer saturated tier)</p>
             </div>
         </div>
 
@@ -729,6 +869,7 @@
                 <button class="btn" id="btn-dark" onclick="setView('dark')">Dark Mode Only</button>
                 <button class="btn" id="btn-light" onclick="setView('light')">Light Mode Only</button>
                 <button class="btn" onclick="togglePageBackdrop()">Flip Page Canvas</button>
+                <a class="btn" href="#character-palette">Artist Sheet ↓</a>
             </div>
         </div>
     </div>
@@ -962,8 +1103,34 @@
 
     </div>
 
+    <!-- CANONICAL CHARACTER COLOR PALETTE (LOCKED ARTIST REFERENCE) -->
+    <div class="section-heading" id="character-palette">
+        <div class="section-actions">
+            <div>2. Character Color Palette Source (Artist Reference)</div>
+            <span class="lock-pill">CANONICAL · LOCKED</span>
+        </div>
+        <div class="section-actions">
+            <span>Immutable character flats — click any card to copy hex</span>
+            <button class="btn" onclick="copyArtistSheet()">Copy Full Artist Sheet</button>
+        </div>
+    </div>
+
+    <div class="char-palette-wrap">
+        <div class="char-grid" id="char-grid"></div>
+        <div class="flesh-gradient-strip">
+            <div>
+                <strong style="color: var(--fg-hi);">Flesh Gradient Reference</strong>
+                <div style="color: var(--comment-base); font-size: 0.7rem;">Lit outer stop → deep cavity stop</div>
+            </div>
+            <div class="flesh-gradient-bar" title="Click either hex stop to copy">
+                <span onclick="copyHex('#8f2041')">Light Stop: #8f2041</span>
+                <span onclick="copyHex('#4a061a')">Dark Stop: #4a061a</span>
+            </div>
+        </div>
+    </div>
+
     <div class="section-heading">
-        <div>2. Master Palette & Syntax Architecture (All 64 Swatches)</div>
+        <div>3. Master UI & Syntax Palette Architecture (All 64 Swatches)</div>
         <span>Vivid = Saturated Accent / Elevated Surface Tier · Click any chip to copy</span>
     </div>
 
@@ -986,6 +1153,21 @@
     <div class="toast" id="copy-toast">Copied!</div>
 
     <script>
+        const CHARACTER_PALETTE = [
+            ["Horn", "#8d6655", "Anatomy · Warm ochre-brown keratin"],
+            ["Skull", "#ffe3bb", "Anatomy · Warm bone cream"],
+            ["Light Fur", "#997b73", "Fur · Muted warm mauve-taupe"],
+            ["Dark Fur", "#6f534c", "Fur · Deep muted earth umber"],
+            ["Fur Grey", "#afabaa", "Fur · Neutral warm light grey"],
+            ["Palm & Hoof", "#593d45", "Anatomy · Muted dark plum-brown"],
+            ["Eye Color", "#fee344", "Focal · Bright warm gold-yellow"],
+            ["Sigil Gold", "#ffa72e", "Focal · Saturated amber-gold glow"],
+            ["Flesh Gradient Light", "#8f2041", "Flesh · Lit crimson-wine stop"],
+            ["Flesh Gradient Dark", "#4a061a", "Flesh · Deep oxblood core stop"],
+            ["Suit Jacket", "#4b2b31", "Attire · Deep burgundy-plum fabric"],
+            ["Suit Pants", "#3e2c30", "Attire · Darker muted plum-charcoal fabric"]
+        ];
+
         const PALETTE_DATA = [
             ["BG0 (Main Canvas Only)", "#0d0f11", "#111417", "#f4e6d2", "#e8d5bc", "Main Canvas (Base) / Subtle Recessed Tab Strip (Vivid)"],
             ["BG1 (Elevated UI / Panels)", "#16191d", "#1f2329", "#eedcc5", "#dfd0ba", "Active Line, Sidebars, Panels, Nav Bars | Dark ANSI 0 (#16191d)"],
@@ -995,8 +1177,8 @@
             ["Comment / Muted FG (ANSI 8)", "#8a8280", "#afabaa", "#6f534c", "#53383d", "Grey Fur / Dark Fur — Comments, Autosuggestions, ANSI 8 (Base)"],
             ["Doc Comment / Subtext", "#997b73", "#a8845e", "#825c38", "#5e4026", "Light Fur & M81 Khaki — Docstrings (///, //!), Secondary Subtext"],
             ["Primary Foreground", "#dcdcdc", "#ffe3bb", "#26181c", "#16191d", "Default Text, Variables, Types | Dark ANSI 7/15, Light ANSI 0/15"],
-            ["Primary Accent (Cursor / KW)", "#e5a93d", "#ffa72e", "#b55400", "#c45100", "Logo Gold / Forge Amber — Keywords, Cursor, Focus Borders"],
-            ["Canyon Ochre (Attributes)", "#f09654", "#ff8243", "#b04818", "#c43e14", "Canyon Ochre / Terracotta Rust — Rust Attributes (#[...]), Derive Meta"],
+            ["Primary Accent (Cursor / KW)", "#e5a93d", "#ffa72e", "#b55400", "#d65a00", "Logo Gold / Forge Amber — Keywords, Cursor, Focus Borders"],
+            ["Canyon Ochre (Attributes)", "#e67e45", "#ff8243", "#b04818", "#c43e14", "Canyon Ochre / Terracotta Rust — Rust Attributes (#[...]), Derive Meta"],
             ["ANSI 1 / 9 — Red (Crimson)", "#d9385a", "#ff5277", "#b81d3d", "#cf1f45", "Flesh Gradient — Macros (info!), self, Errors, Git Deletions"],
             ["ANSI 2 / 10 — Green (Moss)", "#5f7a50", "#7cb858", "#3b5e2b", "#3c7322", "M81 Woodland Green — Strings, Text Literals, Git Additions"],
             ["ANSI 3 / 11 — Yellow (Amber)", "#e5a93d", "#fee344", "#b55400", "#966400", "Gold / Burnt Amber (ANSI 3), Eye / Antique Gold (ANSI 11 — Numbers)"],
@@ -1004,6 +1186,25 @@
             ["ANSI 5 / 13 — Magenta (Plum)", "#a85c72", "#de6b8e", "#8c3852", "#b52d5c", "Boosted Hoof — Rust Lifetimes ('a), Loop Labels ('label)"],
             ["ANSI 6 / 14 — Cyan (Slate)", "#5a9aa8", "#63c7db", "#1f6878", "#0f758a", "Beach Water — Flags, Escape Chars (\\n), Enum Variants, Regex"]
         ];
+
+        const charGrid = document.getElementById("char-grid");
+        CHARACTER_PALETTE.forEach(([name, hex, meta]) => {
+            const btn = document.createElement("button");
+            btn.className = "char-card";
+            btn.title = `Click to copy ${hex} (${name})`;
+            btn.onclick = () => copyText(hex, `Copied ${name}: ${hex}`);
+            btn.innerHTML = `
+                <div class="char-swatch-banner" style="background-color: ${hex};"></div>
+                <div class="char-card-body">
+                    <div class="char-card-top">
+                        <span class="char-name">${name}</span>
+                        <span class="char-hex">${hex}</span>
+                    </div>
+                    <div class="char-meta">${meta}</div>
+                </div>
+            `;
+            charGrid.appendChild(btn);
+        });
 
         const tbody = document.getElementById("palette-tbody");
         PALETTE_DATA.forEach(([role, dBase, dHi, lBase, lHi, desc]) => {
@@ -1024,6 +1225,14 @@
                 <span class="swatch-box" style="background-color: ${hex};"></span>
                 <span>${hex}</span>
             </button>`;
+        }
+
+        function copyArtistSheet() {
+            const lines = [
+                "VERNHYDE — CANONICAL CHARACTER COLOR PALETTE",
+                ...CHARACTER_PALETTE.map(([name, hex]) => `${hex} — ${name}`)
+            ];
+            copyText(lines.join("\n"), "Copied full 12-color Artist Sheet!");
         }
 
         function copyHex(hex) {

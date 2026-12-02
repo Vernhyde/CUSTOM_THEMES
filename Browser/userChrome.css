@@ -148,13 +148,13 @@
     :root {
         --tab-selected-bgcolor: #f4e6d2 !important;
         --tab-selected-color: #b55400 !important;
-        --tab-line-color: #b55400 !important;
+        --tab-line-color: #d65a00 !important;
 
         /* Search Box (Warm Parchment Input #f4e6d2) */
         --toolbar-field-background-color: #f4e6d2 !important;
         --toolbar-field-color: #26181c !important;
         --toolbar-field-border-color: #c4b097 !important;
-        --toolbar-field-focus-border-color: #b55400 !important;
+        --toolbar-field-focus-border-color: #d65a00 !important;
     }
 
     /* 1. Full Navigation Bar Container (Warm Tan #dfd0ba) */
@@ -164,12 +164,12 @@
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
     }
 
-    /* 2. Active Tab Styling with Deep Sigil Amber Border & Gradient */
+    /* 2. Active Tab Styling with Forge Amber Border & Gradient */
     .tabbrowser-tab[selected] .tab-background {
         background: linear-gradient(180deg, #faf1e4 0%, #f4e6d2 100%) !important;
-        border: 1px solid #b55400 !important;
+        border: 1px solid #d65a00 !important;
         border-bottom: none !important;
-        box-shadow: 0 0 8px 2px rgba(181, 84, 0, 0.25) !important;
+        box-shadow: 0 0 8px 2px rgba(214, 90, 0, 0.25) !important;
     }
 
     .tabbrowser-tab[selected] .tab-label {
@@ -190,12 +190,12 @@
     /* 4. Inactive Tabs Hover State */
     .tabbrowser-tab:not([selected]):hover .tab-background {
         background-color: #eedcc5 !important;
-        border: 1px solid #b55400 !important;
+        border: 1px solid #d65a00 !important;
         border-bottom: none !important;
     }
 
     .tabbrowser-tab:not([selected]):hover .tab-label {
-        color: #9c4119 !important;
+        color: #d65a00 !important;
     }
 
     /* 5. Toolbar Buttons Circular Hover Colors */
@@ -206,8 +206,8 @@
     #nav-bar .toolbarbutton-1:not([disabled]):hover>.toolbarbutton-badge-stack,
     #nav-bar .toolbarbutton-1:not([disabled]):hover>.toolbarbutton-icon {
         background-color: #f4e6d2 !important;
-        fill: #b55400 !important;
-        border: 1px solid #b55400 !important;
+        fill: #d65a00 !important;
+        border: 1px solid #d65a00 !important;
     }
 
     /* 6. URL Bar Container Background */
@@ -217,8 +217,8 @@
     }
 
     #urlbar[focused] #urlbar-background {
-        border-color: #b55400 !important;
-        box-shadow: 0 0 0 2px rgba(181, 84, 0, 0.2) !important;
+        border-color: #d65a00 !important;
+        box-shadow: 0 0 0 2px rgba(214, 90, 0, 0.22) !important;
     }
 
     /* 7. Personal Bookmarks Toolbar */
@@ -234,8 +234,8 @@
 
     #personal-bookmarks .bookmark-item:hover {
         background-color: #f4e6d2 !important;
-        color: #b55400 !important;
-        border: 1px solid #b55400 !important;
+        color: #d65a00 !important;
+        border: 1px solid #d65a00 !important;
     }
 
     /* 8. Context Menus & Popups Hover Styling */
@@ -244,6 +244,6 @@
     .panel-subview-body .subviewbutton:hover {
         background-color: #eedcc5 !important;
         color: #b55400 !important;
-        border-color: #b55400 !important;
+        border-color: #d65a00 !important;
     }
 }
