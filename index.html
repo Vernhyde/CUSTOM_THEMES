@@ -1,8 +1,8 @@
 <!--
 ╔══════════════════════════════════════════════════════════════════════════╗
-║  VERNHYDE AMBER — DUAL-STATE PALETTE & SYNTAX SPEC (DARK & LIGHT)        ║
+║  VERNHYDE AMBER — MASTER PALETTE & SYNTAX SPEC (DARK & LIGHT)            ║
 ║  Dark Canvas : #0d0f11  |  Sigil Gold : #e5a93d  |  Skull Bone : #ffe3bb ║
-║  Light Canvas: #f4e6d2  |  Deep Amber : #b55400  |  Deep Ink   : #26181c ║
+║  Light Canvas: #f4e6d2  |  Burnt Amber: #b55400  |  Deep Ink   : #26181c ║
 ║  Contact     : @vernhyde (Discord) — Open in browser for live copy chips ║
 ╚══════════════════════════════════════════════════════════════════════════╝
 -->
@@ -19,7 +19,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Vernhyde Amber — Dual-State Theme & Syntax Architecture">
     <meta property="og:description"
-        content="Eye-safe Dark Charcoal (#0d0f11) & Warm Parchment Light (#f4e6d2) palette for Zed, Ghostty, KDE Plasma, Firefox, and Discord. Contact: @vernhyde">
+        content="Eye-safe Dark Charcoal (#0d0f11) & Warm Parchment Light (#f4e6d2) master palette for Zed, Ghostty, Fish, KDE Plasma, Firefox, and Discord. Contact: @vernhyde">
     <meta property="og:image"
         content="https://raw.githubusercontent.com/Vernhyde/Custom_Themes/main/assets/preview.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -27,6 +27,8 @@
     <style>
         /* ==========================================================================
            1. THEME VARIABLES (SCOPED TO .theme-dark AND .theme-light)
+           BG0-base is the sole main canvas; BG1/BG2 are UI & selection surfaces.
+           "*-hi" variables represent the Vivid / Saturated accent tier.
            ========================================================================== */
         :root,
         [data-page="dark"],
@@ -95,13 +97,13 @@
             --accent-base: #b55400;
             --accent-hi: #9c4119;
             --ochre-base: #b04818;
-            --ochre-hi: #c87a53;
+            --ochre-hi: #9c4119;
             --red-base: #b81d3d;
             --red-hi: #cf1f45;
             --green-base: #3b5e2b;
             --green-hi: #5f7a50;
-            --yellow-base: #8a6200;
-            --yellow-hi: #b55400;
+            --yellow-base: #b55400;
+            --yellow-hi: #8a6200;
             --blue-base: #6e4228;
             --blue-hi: #9c4119;
             --magenta-base: #8c3852;
@@ -389,7 +391,7 @@
             background: linear-gradient(180deg, var(--bg1-hi) 0%, var(--bg0-base) 100%);
             border: 1px solid var(--accent-hi);
             border-bottom: none;
-            color: var(--yellow-hi);
+            color: var(--accent-base);
             font-weight: bold;
             box-shadow: 0 0 6px 1px var(--tab-glow);
         }
@@ -543,6 +545,24 @@
             font-size: 0.78rem;
         }
 
+        .terminal-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.45rem;
+            font-size: 0.7rem;
+            color: var(--comment-base);
+        }
+
+        .terminal-meta code {
+            background-color: var(--bg1-base);
+            border: 1px solid var(--border-base);
+            color: var(--fg-base);
+            padding: 1px 5px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
         .ansi-grid {
             display: grid;
             grid-template-columns: repeat(8, 1fr);
@@ -692,8 +712,7 @@
             </svg>
             <div>
                 <h1>Vernhyde Amber — Master Theme & Palette Architecture</h1>
-                <p class="subtitle">Complete Dark Charcoal (#0d0f11) & Warm Parchment Light (#f4e6d2) Visual Spec —
-                    Click any swatch to copy</p>
+                <p class="subtitle">Master Source — BG0 Base (#0d0f11 / #f4e6d2) is the sole canvas; BG1/BG2 are UI & selection surfaces; Vivid = saturated accent tier</p>
             </div>
         </div>
 
@@ -714,8 +733,8 @@
     </div>
 
     <div class="section-heading">
-        <div>1. Dual-State Brand, UI & Syntax Simulation</div>
-        <span>3-Color SVG Sigil + Discord Gradient + Browser Chrome + Code Editor + ANSI 0–15 Strip</span>
+        <div>1. Dual-State Brand, UI, Editor & Ghostty ANSI 0–15 Simulation</div>
+        <span>3-Color SVG Sigil + Discord Gradient + Browser Chrome + Code Editor + Exact Ghostty Palette</span>
     </div>
 
     <div class="dual-grid" id="workspace-grid">
@@ -778,77 +797,54 @@
 
             <div class="code-window">
                 <div class="window-bar">
-                    <span>src/renderer.rs — Editor (semantic_tokens: combined)</span>
+                    <span>src/renderer.rs — Editor (Active Line: BG1 #16191d | Selection: BG2 Vivid #4b2b31)</span>
                     <span>UTF-8 | Rust</span>
                 </div>
-                <pre class="code-body"><span class="syn-doc">/// Configures palette luminance and contrast
-                        thresholds</span>
-                    <span class="syn-attr">#[derive(Component, Debug, Clone)]</span>
-                    <span class="syn-kw">pub struct</span> <span class="syn-type">ThemeConfig</span>&lt;<span
-                        class="syn-life">'a</span>&gt; {
-                    <span class="syn-kw">pub</span> <span class="syn-prop">contrast_ratio</span>: <span
-                        class="syn-type">f32</span>, <span class="syn-comment">// Target contrast factor</span>
-                    <span class="syn-kw">pub</span> <span class="syn-prop">profile_name</span>: &amp;<span
-                        class="syn-life">'a</span> <span class="syn-type">str</span>,
-                    }
+                <pre class="code-body"><span class="syn-doc">/// Configures palette luminance and contrast thresholds</span>
+<span class="syn-attr">#[derive(Component, Debug, Clone)]</span>
+<span class="syn-kw">pub struct</span> <span class="syn-type">ThemeConfig</span>&lt;<span class="syn-life">'a</span>&gt; {
+    <span class="syn-kw">pub</span> <span class="syn-prop">contrast_ratio</span>: <span class="syn-type">f32</span>, <span class="syn-comment">// Target contrast factor</span>
+    <span class="syn-kw">pub</span> <span class="syn-prop">profile_name</span>: &amp;<span class="syn-life">'a</span> <span class="syn-type">str</span>,
+}
 
-                    <span class="syn-kw-it">impl</span>&lt;<span class="syn-life">'a</span>&gt; <span
-                        class="syn-type">ThemeConfig</span>&lt;<span class="syn-life">'a</span>&gt; {
-                    <span class="line-active"> <span class="syn-kw">pub fn</span> <span
-                            class="syn-fn">validate_palette</span>(&amp;<span class="syn-macro">self</span>, <span
-                            class="syn-prop">luminance</span>: <span class="syn-type">f32</span>) -&gt; <span
-                            class="syn-enum">RenderState</span> {</span>
-                    <span class="syn-macro">info!</span>(<span class="syn-str">"Loading profile: <span
-                            class="syn-esc">{:?}</span>\n"</span>, <span class="line-sel"><span
-                            class="syn-macro">self</span>.<span class="syn-prop">profile_name</span></span>);
-                    <span class="syn-kw-it">if</span> <span class="syn-macro">self</span>.<span
-                        class="syn-prop">contrast_ratio</span> &gt;= <span class="syn-num">4.5</span> &amp;&amp; <span
-                        class="syn-prop">luminance</span> &gt; <span class="syn-num">0.0</span> {
-                    <span class="syn-enum">RenderState::Active</span>(<span class="syn-num">true</span>)
-                    } <span class="syn-kw-it">else</span> {
-                    <span class="syn-enum">RenderState::Fallback</span>
-                    }
-                    }
-                    }
-                </pre>
+<span class="syn-kw-it">impl</span>&lt;<span class="syn-life">'a</span>&gt; <span class="syn-type">ThemeConfig</span>&lt;<span class="syn-life">'a</span>&gt; {
+<span class="line-active">    <span class="syn-kw">pub fn</span> <span class="syn-fn">validate_palette</span>(&amp;<span class="syn-macro">self</span>, <span class="syn-prop">luminance</span>: <span class="syn-type">f32</span>) -&gt; <span class="syn-enum">RenderState</span> {</span>
+        <span class="syn-macro">info!</span>(<span class="syn-str">"Loading profile: <span class="syn-esc">{:?}</span>\n"</span>, <span class="line-sel"><span class="syn-macro">self</span>.<span class="syn-prop">profile_name</span></span>);
+        <span class="syn-kw-it">if</span> <span class="syn-macro">self</span>.<span class="syn-prop">contrast_ratio</span> &gt;= <span class="syn-num">4.5</span> &amp;&amp; <span class="syn-prop">luminance</span> &gt; <span class="syn-num">0.0</span> {
+            <span class="syn-enum">RenderState::Active</span>(<span class="syn-num">true</span>)
+        } <span class="syn-kw-it">else</span> {
+            <span class="syn-enum">RenderState::Fallback</span>
+        }
+    }
+}</pre>
             </div>
 
             <div class="terminal-box">
-                <div><span class="syn-fn">vernhyde@workstation</span> <span class="syn-comment">~</span> <span
-                        class="syn-kw">$</span> fetch-palette --mode dark</div>
+                <div><span class="syn-kw">vernhyde@workstation</span> <span class="syn-comment">~</span> <span
+                        class="syn-kw">❯</span> <span class="syn-kw">fetch-palette</span> <span class="syn-enum">--mode</span> dark</div>
+                <div class="terminal-meta">
+                    <span>Ghostty:</span>
+                    <code onclick="copyHex('#4b2b31')" title="selection-background">Sel BG #4b2b31</code>
+                    <code onclick="copyHex('#ffe3bb')" title="selection-foreground">Sel FG #ffe3bb</code>
+                    <code onclick="copyHex('#e5a93d')" title="cursor-color">Cursor #e5a93d</code>
+                </div>
                 <div class="ansi-grid">
-                    <div class="ansi-pill" style="background:#0d0f11;color:#8a8280" onclick="copyHex('#0d0f11')">0
-                        #0d0f11</div>
-                    <div class="ansi-pill" style="background:#d9385a;color:#0d0f11" onclick="copyHex('#d9385a')">1
-                        #d9385a</div>
-                    <div class="ansi-pill" style="background:#5f7a50;color:#0d0f11" onclick="copyHex('#5f7a50')">2
-                        #5f7a50</div>
-                    <div class="ansi-pill" style="background:#e5a93d;color:#0d0f11" onclick="copyHex('#e5a93d')">3
-                        #e5a93d</div>
-                    <div class="ansi-pill" style="background:#c87a53;color:#0d0f11" onclick="copyHex('#c87a53')">4
-                        #c87a53</div>
-                    <div class="ansi-pill" style="background:#a85c72;color:#0d0f11" onclick="copyHex('#a85c72')">5
-                        #a85c72</div>
-                    <div class="ansi-pill" style="background:#5a9aa8;color:#0d0f11" onclick="copyHex('#5a9aa8')">6
-                        #5a9aa8</div>
-                    <div class="ansi-pill" style="background:#dcdcdc;color:#0d0f11" onclick="copyHex('#dcdcdc')">7
-                        #dcdcdc</div>
-                    <div class="ansi-pill" style="background:#8a8280;color:#0d0f11" onclick="copyHex('#8a8280')">8
-                        #8a8280</div>
-                    <div class="ansi-pill" style="background:#ff5277;color:#0d0f11" onclick="copyHex('#ff5277')">9
-                        #ff5277</div>
-                    <div class="ansi-pill" style="background:#7fa36b;color:#0d0f11" onclick="copyHex('#7fa36b')">10
-                        #7fa36b</div>
-                    <div class="ansi-pill" style="background:#fee344;color:#0d0f11" onclick="copyHex('#fee344')">11
-                        #fee344</div>
-                    <div class="ansi-pill" style="background:#e69870;color:#0d0f11" onclick="copyHex('#e69870')">12
-                        #e69870</div>
-                    <div class="ansi-pill" style="background:#c97a90;color:#0d0f11" onclick="copyHex('#c97a90')">13
-                        #c97a90</div>
-                    <div class="ansi-pill" style="background:#7ec1cf;color:#0d0f11" onclick="copyHex('#7ec1cf')">14
-                        #7ec1cf</div>
-                    <div class="ansi-pill" style="background:#ffe3bb;color:#0d0f11" onclick="copyHex('#ffe3bb')">15
-                        #ffe3bb</div>
+                    <div class="ansi-pill" style="background:#16191d;color:#8a8280" onclick="copyHex('#16191d')" title="ANSI 0 (BG1 Dark Step)">0 #16191d</div>
+                    <div class="ansi-pill" style="background:#d9385a;color:#0d0f11" onclick="copyHex('#d9385a')" title="ANSI 1 (Red Base)">1 #d9385a</div>
+                    <div class="ansi-pill" style="background:#5f7a50;color:#0d0f11" onclick="copyHex('#5f7a50')" title="ANSI 2 (Green Base)">2 #5f7a50</div>
+                    <div class="ansi-pill" style="background:#e5a93d;color:#0d0f11" onclick="copyHex('#e5a93d')" title="ANSI 3 (Yellow / Accent Gold)">3 #e5a93d</div>
+                    <div class="ansi-pill" style="background:#c87a53;color:#0d0f11" onclick="copyHex('#c87a53')" title="ANSI 4 (Blue / Ochre Base)">4 #c87a53</div>
+                    <div class="ansi-pill" style="background:#a85c72;color:#0d0f11" onclick="copyHex('#a85c72')" title="ANSI 5 (Magenta Base)">5 #a85c72</div>
+                    <div class="ansi-pill" style="background:#5a9aa8;color:#0d0f11" onclick="copyHex('#5a9aa8')" title="ANSI 6 (Cyan Base)">6 #5a9aa8</div>
+                    <div class="ansi-pill" style="background:#dcdcdc;color:#0d0f11" onclick="copyHex('#dcdcdc')" title="ANSI 7 (Primary FG Base)">7 #dcdcdc</div>
+                    <div class="ansi-pill" style="background:#8a8280;color:#0d0f11" onclick="copyHex('#8a8280')" title="ANSI 8 (Comment / Muted FG)">8 #8a8280</div>
+                    <div class="ansi-pill" style="background:#ff5277;color:#0d0f11" onclick="copyHex('#ff5277')" title="ANSI 9 (Red Vivid)">9 #ff5277</div>
+                    <div class="ansi-pill" style="background:#7fa36b;color:#0d0f11" onclick="copyHex('#7fa36b')" title="ANSI 10 (Green Vivid)">10 #7fa36b</div>
+                    <div class="ansi-pill" style="background:#fee344;color:#0d0f11" onclick="copyHex('#fee344')" title="ANSI 11 (Yellow Vivid)">11 #fee344</div>
+                    <div class="ansi-pill" style="background:#e69870;color:#0d0f11" onclick="copyHex('#e69870')" title="ANSI 12 (Blue / Ochre Vivid)">12 #e69870</div>
+                    <div class="ansi-pill" style="background:#c97a90;color:#0d0f11" onclick="copyHex('#c97a90')" title="ANSI 13 (Magenta Vivid)">13 #c97a90</div>
+                    <div class="ansi-pill" style="background:#7ec1cf;color:#0d0f11" onclick="copyHex('#7ec1cf')" title="ANSI 14 (Cyan Vivid)">14 #7ec1cf</div>
+                    <div class="ansi-pill" style="background:#ffe3bb;color:#0d0f11" onclick="copyHex('#ffe3bb')" title="ANSI 15 (Primary FG Vivid)">15 #ffe3bb</div>
                 </div>
             </div>
         </div>
@@ -911,77 +907,54 @@
 
             <div class="code-window">
                 <div class="window-bar">
-                    <span>src/renderer.rs — Editor (semantic_tokens: combined)</span>
+                    <span>src/renderer.rs — Editor (Active Line: BG1 #eedcc5 | Selection: BG2 Vivid #d4c0a5)</span>
                     <span>UTF-8 | Rust</span>
                 </div>
-                <pre class="code-body"><span class="syn-doc">/// Configures palette luminance and contrast
-                        thresholds</span>
-                    <span class="syn-attr">#[derive(Component, Debug, Clone)]</span>
-                    <span class="syn-kw">pub struct</span> <span class="syn-type">ThemeConfig</span>&lt;<span
-                        class="syn-life">'a</span>&gt; {
-                    <span class="syn-kw">pub</span> <span class="syn-prop">contrast_ratio</span>: <span
-                        class="syn-type">f32</span>, <span class="syn-comment">// Target contrast factor</span>
-                    <span class="syn-kw">pub</span> <span class="syn-prop">profile_name</span>: &amp;<span
-                        class="syn-life">'a</span> <span class="syn-type">str</span>,
-                    }
+                <pre class="code-body"><span class="syn-doc">/// Configures palette luminance and contrast thresholds</span>
+<span class="syn-attr">#[derive(Component, Debug, Clone)]</span>
+<span class="syn-kw">pub struct</span> <span class="syn-type">ThemeConfig</span>&lt;<span class="syn-life">'a</span>&gt; {
+    <span class="syn-kw">pub</span> <span class="syn-prop">contrast_ratio</span>: <span class="syn-type">f32</span>, <span class="syn-comment">// Target contrast factor</span>
+    <span class="syn-kw">pub</span> <span class="syn-prop">profile_name</span>: &amp;<span class="syn-life">'a</span> <span class="syn-type">str</span>,
+}
 
-                    <span class="syn-kw-it">impl</span>&lt;<span class="syn-life">'a</span>&gt; <span
-                        class="syn-type">ThemeConfig</span>&lt;<span class="syn-life">'a</span>&gt; {
-                    <span class="line-active"> <span class="syn-kw">pub fn</span> <span
-                            class="syn-fn">validate_palette</span>(&amp;<span class="syn-macro">self</span>, <span
-                            class="syn-prop">luminance</span>: <span class="syn-type">f32</span>) -&gt; <span
-                            class="syn-enum">RenderState</span> {</span>
-                    <span class="syn-macro">info!</span>(<span class="syn-str">"Loading profile: <span
-                            class="syn-esc">{:?}</span>\n"</span>, <span class="line-sel"><span
-                            class="syn-macro">self</span>.<span class="syn-prop">profile_name</span></span>);
-                    <span class="syn-kw-it">if</span> <span class="syn-macro">self</span>.<span
-                        class="syn-prop">contrast_ratio</span> &gt;= <span class="syn-num">4.5</span> &amp;&amp; <span
-                        class="syn-prop">luminance</span> &gt; <span class="syn-num">0.0</span> {
-                    <span class="syn-enum">RenderState::Active</span>(<span class="syn-num">true</span>)
-                    } <span class="syn-kw-it">else</span> {
-                    <span class="syn-enum">RenderState::Fallback</span>
-                    }
-                    }
-                    }
-                </pre>
+<span class="syn-kw-it">impl</span>&lt;<span class="syn-life">'a</span>&gt; <span class="syn-type">ThemeConfig</span>&lt;<span class="syn-life">'a</span>&gt; {
+<span class="line-active">    <span class="syn-kw">pub fn</span> <span class="syn-fn">validate_palette</span>(&amp;<span class="syn-macro">self</span>, <span class="syn-prop">luminance</span>: <span class="syn-type">f32</span>) -&gt; <span class="syn-enum">RenderState</span> {</span>
+        <span class="syn-macro">info!</span>(<span class="syn-str">"Loading profile: <span class="syn-esc">{:?}</span>\n"</span>, <span class="line-sel"><span class="syn-macro">self</span>.<span class="syn-prop">profile_name</span></span>);
+        <span class="syn-kw-it">if</span> <span class="syn-macro">self</span>.<span class="syn-prop">contrast_ratio</span> &gt;= <span class="syn-num">4.5</span> &amp;&amp; <span class="syn-prop">luminance</span> &gt; <span class="syn-num">0.0</span> {
+            <span class="syn-enum">RenderState::Active</span>(<span class="syn-num">true</span>)
+        } <span class="syn-kw-it">else</span> {
+            <span class="syn-enum">RenderState::Fallback</span>
+        }
+    }
+}</pre>
             </div>
 
             <div class="terminal-box">
-                <div><span class="syn-fn">vernhyde@workstation</span> <span class="syn-comment">~</span> <span
-                        class="syn-kw">$</span> fetch-palette --mode light</div>
+                <div><span class="syn-kw">vernhyde@workstation</span> <span class="syn-comment">~</span> <span
+                        class="syn-kw">❯</span> <span class="syn-kw">fetch-palette</span> <span class="syn-enum">--mode</span> light</div>
+                <div class="terminal-meta">
+                    <span>Ghostty:</span>
+                    <code onclick="copyHex('#d4c0a5')" title="selection-background">Sel BG #d4c0a5</code>
+                    <code onclick="copyHex('#16191d')" title="selection-foreground">Sel FG #16191d</code>
+                    <code onclick="copyHex('#b55400')" title="cursor-color">Cursor #b55400</code>
+                </div>
                 <div class="ansi-grid">
-                    <div class="ansi-pill" style="background:#26181c;color:#f4e6d2" onclick="copyHex('#26181c')">0
-                        #26181c</div>
-                    <div class="ansi-pill" style="background:#b81d3d;color:#f4e6d2" onclick="copyHex('#b81d3d')">1
-                        #b81d3d</div>
-                    <div class="ansi-pill" style="background:#3b5e2b;color:#f4e6d2" onclick="copyHex('#3b5e2b')">2
-                        #3b5e2b</div>
-                    <div class="ansi-pill" style="background:#8a6200;color:#f4e6d2" onclick="copyHex('#8a6200')">3
-                        #8a6200</div>
-                    <div class="ansi-pill" style="background:#6e4228;color:#f4e6d2" onclick="copyHex('#6e4228')">4
-                        #6e4228</div>
-                    <div class="ansi-pill" style="background:#8c3852;color:#f4e6d2" onclick="copyHex('#8c3852')">5
-                        #8c3852</div>
-                    <div class="ansi-pill" style="background:#1f6878;color:#f4e6d2" onclick="copyHex('#1f6878')">6
-                        #1f6878</div>
-                    <div class="ansi-pill" style="background:#e8d5bc;color:#26181c" onclick="copyHex('#e8d5bc')">7
-                        #e8d5bc</div>
-                    <div class="ansi-pill" style="background:#6f534c;color:#f4e6d2" onclick="copyHex('#6f534c')">8
-                        #6f534c</div>
-                    <div class="ansi-pill" style="background:#cf1f45;color:#f4e6d2" onclick="copyHex('#cf1f45')">9
-                        #cf1f45</div>
-                    <div class="ansi-pill" style="background:#5f7a50;color:#f4e6d2" onclick="copyHex('#5f7a50')">10
-                        #5f7a50</div>
-                    <div class="ansi-pill" style="background:#b55400;color:#f4e6d2" onclick="copyHex('#b55400')">11
-                        #b55400</div>
-                    <div class="ansi-pill" style="background:#9c4119;color:#f4e6d2" onclick="copyHex('#9c4119')">12
-                        #9c4119</div>
-                    <div class="ansi-pill" style="background:#a85c72;color:#f4e6d2" onclick="copyHex('#a85c72')">13
-                        #a85c72</div>
-                    <div class="ansi-pill" style="background:#2b6f7e;color:#f4e6d2" onclick="copyHex('#2b6f7e')">14
-                        #2b6f7e</div>
-                    <div class="ansi-pill" style="background:#16191d;color:#f4e6d2" onclick="copyHex('#16191d')">15
-                        #16191d</div>
+                    <div class="ansi-pill" style="background:#26181c;color:#f4e6d2" onclick="copyHex('#26181c')" title="ANSI 0 (Primary FG Base)">0 #26181c</div>
+                    <div class="ansi-pill" style="background:#b81d3d;color:#f4e6d2" onclick="copyHex('#b81d3d')" title="ANSI 1 (Red Base)">1 #b81d3d</div>
+                    <div class="ansi-pill" style="background:#3b5e2b;color:#f4e6d2" onclick="copyHex('#3b5e2b')" title="ANSI 2 (Green Base)">2 #3b5e2b</div>
+                    <div class="ansi-pill" style="background:#b55400;color:#f4e6d2" onclick="copyHex('#b55400')" title="ANSI 3 (Yellow / Burnt Amber)">3 #b55400</div>
+                    <div class="ansi-pill" style="background:#6e4228;color:#f4e6d2" onclick="copyHex('#6e4228')" title="ANSI 4 (Blue / Horn Base)">4 #6e4228</div>
+                    <div class="ansi-pill" style="background:#8c3852;color:#f4e6d2" onclick="copyHex('#8c3852')" title="ANSI 5 (Magenta Base)">5 #8c3852</div>
+                    <div class="ansi-pill" style="background:#1f6878;color:#f4e6d2" onclick="copyHex('#1f6878')" title="ANSI 6 (Cyan Base)">6 #1f6878</div>
+                    <div class="ansi-pill" style="background:#3a3235;color:#f4e6d2" onclick="copyHex('#3a3235')" title="ANSI 7 (Dark Slate — Readable Terminal White)">7 #3a3235</div>
+                    <div class="ansi-pill" style="background:#6f534c;color:#f4e6d2" onclick="copyHex('#6f534c')" title="ANSI 8 (Comment / Muted FG)">8 #6f534c</div>
+                    <div class="ansi-pill" style="background:#cf1f45;color:#f4e6d2" onclick="copyHex('#cf1f45')" title="ANSI 9 (Red Vivid)">9 #cf1f45</div>
+                    <div class="ansi-pill" style="background:#5f7a50;color:#f4e6d2" onclick="copyHex('#5f7a50')" title="ANSI 10 (Green Vivid)">10 #5f7a50</div>
+                    <div class="ansi-pill" style="background:#8a6200;color:#f4e6d2" onclick="copyHex('#8a6200')" title="ANSI 11 (Yellow Vivid / Antique Bronze)">11 #8a6200</div>
+                    <div class="ansi-pill" style="background:#9c4119;color:#f4e6d2" onclick="copyHex('#9c4119')" title="ANSI 12 (Blue / Deep Rust Vivid)">12 #9c4119</div>
+                    <div class="ansi-pill" style="background:#a85c72;color:#f4e6d2" onclick="copyHex('#a85c72')" title="ANSI 13 (Magenta Vivid)">13 #a85c72</div>
+                    <div class="ansi-pill" style="background:#2b6f7e;color:#f4e6d2" onclick="copyHex('#2b6f7e')" title="ANSI 14 (Cyan Vivid)">14 #2b6f7e</div>
+                    <div class="ansi-pill" style="background:#16191d;color:#f4e6d2" onclick="copyHex('#16191d')" title="ANSI 15 (Primary FG Vivid)">15 #16191d</div>
                 </div>
             </div>
         </div>
@@ -990,7 +963,7 @@
 
     <div class="section-heading">
         <div>2. Master Palette & Syntax Architecture (All 64 Swatches)</div>
-        <span>Click any chip to copy hex code to clipboard</span>
+        <span>Vivid = Saturated Accent / Elevated Surface Tier · Click any chip to copy</span>
     </div>
 
     <div class="palette-table-wrap">
@@ -999,10 +972,10 @@
                 <tr>
                     <th>Token / System Role</th>
                     <th>Dark Base</th>
-                    <th>Dark High-Vis</th>
+                    <th>Dark Vivid</th>
                     <th>Light Base</th>
-                    <th>Light High-Vis</th>
-                    <th>Palette Source & Syntax Assignment</th>
+                    <th>Light Vivid</th>
+                    <th>Palette Source & Exact Role Assignment</th>
                 </tr>
             </thead>
             <tbody id="palette-tbody"></tbody>
@@ -1013,22 +986,22 @@
 
     <script>
         const PALETTE_DATA = [
-            ["BG0 (Deep / Main Canvas)", "#0d0f11", "#111417", "#f4e6d2", "#e8d5bc", "Base Editor, Terminal, & Window Canvas (Charcoal / Parchment)"],
-            ["BG1 (Elevated UI / Panels)", "#16191d", "#1f2329", "#eedcc5", "#dfd0ba", "Active Line, Sidebars, Panels, Cards, Nav Bars"],
-            ["BG2 (Warm Tint / Highlight)", "#26181c", "#4b2b31", "#e5cdab", "#d4c0a5", "Suit Jacket / Warm Tan — Selection BG, Diff/Highlight Tint"],
-            ["UI Border / Muted", "#3a3235", "#53383d", "#c4b097", "#997b73", "Suit Pants / Light Fur — Split Borders, Inactive Tabs, Gutter"],
+            ["BG0 (Main Canvas Only)", "#0d0f11", "#111417", "#f4e6d2", "#e8d5bc", "Main Canvas (Base) / Subtle Recessed Tab Strip (Vivid)"],
+            ["BG1 (Elevated UI / Panels)", "#16191d", "#1f2329", "#eedcc5", "#dfd0ba", "Active Line, Sidebars, Panels, Nav Bars | Dark ANSI 0 (#16191d)"],
+            ["BG2 (Selection / Diff Tint)", "#26181c", "#4b2b31", "#e5cdab", "#d4c0a5", "Suit Jacket / Warm Tan — Selection BG (Vivid), Diff Highlights"],
+            ["UI Border / Inactive Chrome", "#3a3235", "#53383d", "#c4b097", "#997b73", "Split Borders, Inactive Tabs | Light ANSI 7 uses #3a3235"],
             ["Original Dark Earth", "#6f534c", "#593d45", "#6f534c", "#593d45", "Dark Fur & Hoof — Dark Nav Bar, Subtle UI Badges, Fold Markers"],
-            ["Comment / Muted FG", "#8a8280", "#afabaa", "#6f534c", "#53383d", "Grey Fur / Dark Fur — Comments, Punctuation, Delimiters"],
-            ["Doc Comment / Subtext", "#997b73", "#a8845e", "#825c38", "#6f534c", "Light Fur & M81 Khaki — Docstrings (///, //!), Subtext"],
-            ["Primary Foreground", "#dcdcdc", "#ffe3bb", "#26181c", "#16191d", "Neutral White & Skull Bone / Deep Suit Jacket — Variables, Types"],
-            ["Primary Accent (Gold/Amber)", "#e5a93d", "#ffa72e", "#b55400", "#9c4119", "Logo Gold & Sigil / Burnt Amber — Keywords, Operators, Tags, Cursor"],
-            ["Canyon Ochre (Attributes)", "#f09654", "#ffa72e", "#b04818", "#c87a53", "Canyon Ochre / Rust — Rust Attributes (#[...]), Derive Traits, Meta"],
-            ["ANSI Red (Crimson)", "#d9385a", "#ff5277", "#b81d3d", "#cf1f45", "Flesh Gradient — Macros (info!), self, Errors, Deletions"],
-            ["ANSI Green (M81 Moss)", "#5f7a50", "#7fa36b", "#3b5e2b", "#5f7a50", "M81 Woodland Green & Leaf — Strings, Text Literals, Git Additions"],
-            ["ANSI Yellow (Eye / Bronze)", "#e5a93d", "#fee344", "#8a6200", "#b55400", "Eye Yellow / Antique Bronze — Numbers, Booleans, Constants"],
-            ["ANSI Blue (Ochre / Horn)", "#c87a53", "#e69870", "#6e4228", "#9c4119", "Horn & Jacket Trim — Functions (#e69870/#9c4119), Properties (#c87a53/#6e4228)"],
-            ["ANSI Magenta (Hoof Plum)", "#a85c72", "#c97a90", "#8c3852", "#a85c72", "Boosted Hoof — Rust Lifetimes ('a), Labels ('label)"],
-            ["ANSI Cyan (Oasis Slate)", "#5a9aa8", "#7ec1cf", "#1f6878", "#2b6f7e", "Beach Water — Escape Chars (\\n), Regex, Enum Variants, Constructors"]
+            ["Comment / Muted FG (ANSI 8)", "#8a8280", "#afabaa", "#6f534c", "#53383d", "Grey Fur / Dark Fur — Comments, Autosuggestions, ANSI 8 (Base)"],
+            ["Doc Comment / Subtext", "#997b73", "#a8845e", "#825c38", "#6f534c", "Light Fur & M81 Khaki — Docstrings (///, //!), Secondary Subtext"],
+            ["Primary Foreground", "#dcdcdc", "#ffe3bb", "#26181c", "#16191d", "Default Text, Variables, Types | Dark ANSI 7/15, Light ANSI 0/15"],
+            ["Primary Accent (Cursor / KW)", "#e5a93d", "#ffa72e", "#b55400", "#9c4119", "Logo Gold / Burnt Amber — Keywords, Cursor, Focus Borders"],
+            ["Canyon Ochre (Attributes)", "#f09654", "#ffa72e", "#b04818", "#9c4119", "Canyon Ochre / Deep Rust — Rust Attributes (#[...]), Derive Meta"],
+            ["ANSI 1 / 9 — Red (Crimson)", "#d9385a", "#ff5277", "#b81d3d", "#cf1f45", "Flesh Gradient — Macros (info!), self, Errors, Git Deletions"],
+            ["ANSI 2 / 10 — Green (Moss)", "#5f7a50", "#7fa36b", "#3b5e2b", "#5f7a50", "M81 Woodland Green — Strings, Text Literals, Git Additions"],
+            ["ANSI 3 / 11 — Yellow (Amber)", "#e5a93d", "#fee344", "#b55400", "#8a6200", "Gold / Burnt Amber (ANSI 3), Eye / Bronze (ANSI 11 — Numbers)"],
+            ["ANSI 4 / 12 — Blue (Ochre)", "#c87a53", "#e69870", "#6e4228", "#9c4119", "Horn & Trim — Properties (Base / ANSI 4), Functions (Vivid / 12)"],
+            ["ANSI 5 / 13 — Magenta (Plum)", "#a85c72", "#c97a90", "#8c3852", "#a85c72", "Boosted Hoof — Rust Lifetimes ('a), Loop Labels ('label)"],
+            ["ANSI 6 / 14 — Cyan (Slate)", "#5a9aa8", "#7ec1cf", "#1f6878", "#2b6f7e", "Beach Water — Flags, Escape Chars (\\n), Enum Variants, Regex"]
         ];
 
         const tbody = document.getElementById("palette-tbody");
