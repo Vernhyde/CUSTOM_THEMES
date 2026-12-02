@@ -1,22 +1,27 @@
-========================================================================================================================
-VERNHYDE AMBER — MASTER PALETTE & SYNTAX ARCHITECTURE (DARK & WARM PARCHMENT LIGHT)
-========================================================================================================================
+=============================================================================================================================
+VERNHYDE AMBER — MASTER PALETTE & SYNTAX ARCHITECTURE (DARK CHARCOAL & WARM PARCHMENT LIGHT)
+=============================================================================================================================
+Rules:
+  - BG0 Base (#0d0f11 / #f4e6d2) is the SOLE main editor/terminal/window canvas.
+  - BG1 and BG2 are strictly elevated UI surfaces, active-line tints, and selection/diff highlights.
+  - "Vivid" columns hold the more saturated/brighter accent tier (ANSI 9-15 & emphasized tokens), not alternate canvases.
+=============================================================================================================================
 
-Token / System Role        | Dark Base | Dark High-Vis | Light Base | Light High-Vis | Palette Source & Syntax Assignment
----------------------------|-----------|---------------|------------|----------------|--------------------------------------------------------------
-BG0 (Deep / Main Canvas)   | #0d0f11   | #111417       | #f4e6d2    | #e8d5bc        | Base Editor, Terminal, & Window Canvas (Charcoal / Parchment)
-BG1 (Elevated UI / Panels) | #16191d   | #1f2329       | #eedcc5    | #dfd0ba        | Active Line, Sidebars, Panels, Cards, Nav Bars
-BG2 (Warm Tint / Highlight)| #26181c   | #4b2b31       | #e5cdab    | #d4c0a5        | Suit Jacket / Warm Tan — Selection BG, Diff/Highlight Tint
-UI Border / Muted          | #3a3235   | #53383d       | #c4b097    | #997b73        | Suit Pants / Light Fur — Split Borders, Inactive Tabs, Gutter
-Original Dark Earth        | #6f534c   | #593d45       | #6f534c    | #593d45        | Dark Fur & Hoof — Dark Nav Bar, Subtle UI Badges, Fold Markers
-Comment / Muted FG         | #8a8280   | #afabaa       | #6f534c    | #53383d        | Grey Fur / Dark Fur — Comments, Punctuation, Delimiters
-Doc Comment / Subtext      | #997b73   | #a8845e       | #825c38    | #6f534c        | Light Fur & M81 Khaki — Docstrings (`///`, `//!`), Subtext
-Primary Foreground         | #dcdcdc   | #ffe3bb       | #26181c    | #16191d        | Neutral White & Skull Bone / Deep Suit Jacket — Variables, Types
-Primary Accent (Gold/Amber)| #e5a93d   | #ffa72e       | #b55400    | #9c4119        | Logo Gold & Sigil / Burnt Amber — Keywords, Operators, Tags, Cursor
-Canyon Ochre (Attributes)  | #f09654   | #ffa72e       | #b04818    | #c87a53        | Canyon Ochre / Rust — Rust Attributes (`#[...]`), Derive Traits, Meta
-ANSI Red (Crimson)         | #d9385a   | #ff5277       | #b81d3d    | #cf1f45        | Flesh Gradient — Macros (`info!`), `self`, Errors, Deletions
-ANSI Green (M81 Moss)      | #5f7a50   | #7fa36b       | #3b5e2b    | #5f7a50        | M81 Woodland Green & Leaf — Strings, Text Literals, Git Additions
-ANSI Yellow (Eye / Bronze) | #e5a93d   | #fee344       | #8a6200    | #b55400        | Eye Yellow / Antique Bronze — Numbers, Booleans, Constants
-ANSI Blue (Ochre / Horn)   | #c87a53   | #e69870       | #6e4228    | #9c4119        | Horn & Jacket Trim — Functions (`#e69870`/`#9c4119`), Properties (`#c87a53`/`#6e4228`)
-ANSI Magenta (Hoof Plum)   | #a85c72   | #c97a90       | #8c3852    | #a85c72        | Boosted Hoof — Rust Lifetimes (`'a`), Labels (`'label`)
-ANSI Cyan (Oasis Slate)    | #5a9aa8   | #7ec1cf       | #1f6878    | #2b6f7e        | Beach Water — Escape Chars (`\n`), Regex, Enum Variants, Constructors
+Token / System Role           | Dark Base | Dark Vivid | Light Base | Light Vivid | Palette Source & Exact Role Assignment
+------------------------------|-----------|------------|------------|-------------|------------------------------------------------------------------
+BG0 (Main Canvas Only)        | #0d0f11   | #111417    | #f4e6d2    | #e8d5bc     | Main Canvas (Base) / Subtle Recessed Tab Strip (Vivid)
+BG1 (Elevated UI / Panels)    | #16191d   | #1f2329    | #eedcc5    | #dfd0ba     | Active Line, Sidebars, Panels, Nav Bars | Dark ANSI 0 (#16191d)
+BG2 (Selection / Diff Tint)   | #26181c   | #4b2b31    | #e5cdab    | #d4c0a5     | Suit Jacket / Warm Tan — Selection BG (Vivid), Diff Highlights
+UI Border / Inactive Chrome   | #3a3235   | #53383d    | #c4b097    | #997b73     | Split Borders, Inactive Tabs | Light ANSI 7 uses #3a3235
+Original Dark Earth           | #6f534c   | #593d45    | #6f534c    | #593d45     | Dark Fur & Hoof — Dark Nav Bar, Subtle UI Badges, Fold Markers
+Comment / Muted FG (ANSI 8)   | #8a8280   | #afabaa    | #6f534c    | #53383d     | Grey Fur / Dark Fur — Comments, Autosuggestions, ANSI 8 (Base)
+Doc Comment / Subtext         | #997b73   | #a8845e    | #825c38    | #6f534c     | Light Fur & M81 Khaki — Docstrings (///, //!), Secondary Subtext
+Primary Foreground            | #dcdcdc   | #ffe3bb    | #26181c    | #16191d     | Default Text, Variables, Types | Dark ANSI 7/15, Light ANSI 0/15
+Primary Accent (Cursor / KW)  | #e5a93d   | #ffa72e    | #b55400    | #9c4119     | Logo Gold / Burnt Amber — Keywords, Cursor, Focus Borders
+Canyon Ochre (Attributes)     | #f09654   | #ffa72e    | #b04818    | #9c4119     | Canyon Ochre / Deep Rust — Rust Attributes (#[...]), Derive Meta
+ANSI 1 / 9  — Red (Crimson)   | #d9385a   | #ff5277    | #b81d3d    | #cf1f45     | Flesh Gradient — Macros (info!), self, Errors, Git Deletions
+ANSI 2 / 10 — Green (Moss)    | #5f7a50   | #7fa36b    | #3b5e2b    | #5f7a50     | M81 Woodland Green — Strings, Text Literals, Git Additions
+ANSI 3 / 11 — Yellow (Amber)  | #e5a93d   | #fee344    | #b55400    | #8a6200     | Gold / Burnt Amber (ANSI 3), Eye / Bronze (ANSI 11 — Numbers)
+ANSI 4 / 12 — Blue (Ochre)    | #c87a53   | #e69870    | #6e4228    | #9c4119     | Horn & Trim — Properties (Base / ANSI 4), Functions (Vivid / 12)
+ANSI 5 / 13 — Magenta (Plum)  | #a85c72   | #c97a90    | #8c3852    | #a85c72     | Boosted Hoof — Rust Lifetimes ('a), Loop Labels ('label)
+ANSI 6 / 14 — Cyan (Slate)    | #5a9aa8   | #7ec1cf    | #1f6878    | #2b6f7e     | Beach Water — Flags, Escape Chars (\n), Enum Variants, Regex
